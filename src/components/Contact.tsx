@@ -130,7 +130,7 @@ export default function Contact() {
                 aria-invalid={!!errors.name}
                 aria-describedby={errors.name ? 'c-name-err' : undefined}
                 className="mt-2 w-full border-0 border-b border-cream/25 bg-transparent py-3 text-lg text-cream outline-none transition-colors placeholder:text-cream/25 focus:border-accent"
-                placeholder="Your Name"
+                placeholder="Your Name..."
               />
               {errors.name && (
                 <p id="c-name-err" className="mt-2 text-sm text-accent">
