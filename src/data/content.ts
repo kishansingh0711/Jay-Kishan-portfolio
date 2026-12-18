@@ -92,7 +92,7 @@ export const profile = {
   phone: '9762302742',
   showPhone: false, // set true if you want the phone number inside the downloadable CV
   photo: '/images/me-cutout.webp',
-  site: 'https://jaykishan.vercel.app', // TODO: replace after deploying
+  site: 'https://jaykishan27.vercel.app',
   leetcodeUser: 'Jaykishan0711',
   socials: {
     linkedin: 'https://www.linkedin.com/in/jay-kishan-singh',
@@ -225,11 +225,11 @@ export const achievements: Achievement[] = [
 ]
 
 /* ------------------------------------------------------------------ */
-/* PROJECTS (placeholders. Replace each "Coming soon" when ready)      */
+/* PROJECTS                                                            */
 /* ------------------------------------------------------------------ */
 export const projectsIntro = {
-  line: 'Web and AI projects built while learning. My first case studies are dropping soon.',
-  counter: '3 PROJECTS · COMING SOON',
+  line: 'Web and AI projects built while learning. This portfolio is Project 01, and more case studies are on the way.',
+  counter: '1 LIVE PROJECT · 1 COMING SOON',
 }
 const soon: CaseStudy = {
   problem: 'Coming soon. The full problem statement will be added here.',
@@ -240,38 +240,34 @@ const soon: CaseStudy = {
 export const projects: Project[] = [
   {
     id: 'p1',
-    name: 'Project One',
-    subtitle: 'Full-stack web app',
-    badge: 'COMING SOON',
+    name: 'Developer Portfolio',
+    subtitle: 'Interactive portfolio + auto-updating CV',
+    badge: 'LIVE',
     description:
-      'A full-stack web application is being built with React, TypeScript, Node.js and PostgreSQL. Details, screenshots and the live demo will be added here soon.',
-    tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
-    github: null,
-    preview: null,
-    comingSoon: true,
-    caseStudy: soon,
+      'This very website. A responsive developer portfolio with a 3D dotted portrait, a live LeetCode activity heatmap, a keyword chatbot and an ATS-friendly CV that updates itself whenever the content changes.',
+    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Three.js', 'Vercel'],
+    github: 'https://github.com/kishansingh0711/jay-kishan-portfolio', // set to 'private' if the repo is private
+    live: 'https://jaykishan27.vercel.app',
+    preview: '/og.jpg',
+    comingSoon: false,
+    caseStudy: {
+      problem:
+        'I needed one place to show my skills, my coding activity and my CV, and I wanted the CV to never go out of date when I add something new.',
+      built:
+        'A single-page React + TypeScript site where all text lives in one data file. The website, the chatbot and the ATS-friendly PDF CV all read from it, so one edit updates everything. A Vercel serverless function fetches LeetCode data for the live heatmap, and the hero portrait is a Three.js halftone dot effect with a lightweight fallback.',
+      role: 'Designed, built, tested across phone, tablet and desktop sizes, and deployed it myself on Vercel.',
+      results:
+        'Live at jaykishan27.vercel.app. No horizontal overflow on any tested screen width, and the CV regenerates automatically after every update. What I would do differently: add automated tests for the CV generator and chatbot from day one instead of checking layouts by hand.',
+    },
   },
   {
     id: 'p2',
-    name: 'Project Two',
-    subtitle: 'AI / ML mini project',
+    name: 'AI / ML Project',
+    subtitle: 'Next case study',
     badge: 'COMING SOON',
     description:
       'A beginner-friendly AI / ML project built with Python. The idea, dataset and results will be documented here once it ships.',
     tech: ['Python', 'Machine Learning', 'NumPy', 'Pandas'],
-    github: null,
-    preview: null,
-    comingSoon: true,
-    caseStudy: soon,
-  },
-  {
-    id: 'p3',
-    name: 'Project Three',
-    subtitle: 'REST API service',
-    badge: 'COMING SOON',
-    description:
-      'A clean REST API with authentication and a database layer. The architecture notes and live endpoints will appear here soon.',
-    tech: ['Node.js', 'REST API', 'PostgreSQL', 'Git'],
     github: null,
     preview: null,
     comingSoon: true,
@@ -300,7 +296,7 @@ export const education: Education[] = [
   {
     degree: 'Class X',
     years: '2022 – 2024',
-    school: 'PHSRD Inter College,',
+    school: 'PHSRD Inter College',
     place: 'Banda, Uttar Pradesh',
     score: '80.33%',
   },

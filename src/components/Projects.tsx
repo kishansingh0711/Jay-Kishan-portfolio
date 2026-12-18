@@ -7,16 +7,27 @@ import Reveal from './ui/Reveal'
 import SectionLabel from './ui/SectionLabel'
 import { IconGitHub } from './ui/Icons'
 
+function IconGlobe() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" />
+    </svg>
+  )
+}
+
 function BrowserWindow({ p }: { p: Project }) {
   const isVideo = !!p.preview && /\.(mp4|webm)$/i.test(p.preview)
+  const code = p.github && p.github !== 'private' ? p.github : null
+  const hasActions = !!p.live || !!code
   return (
-    <div className="overflow-hidden rounded-2xl border border-cream/10 bg-ink shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
+    <div className="group relative overflow-hidden rounded-2xl border border-cream/10 bg-ink shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
       <div className="flex items-center gap-2 border-b border-cream/10 px-4 py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         <span className="ml-3 truncate font-mono text-[10px] uppercase tracking-widest text-muted">
-          {p.name.toLowerCase().replace(/\s+/g, '-')} · {p.comingSoon ? 'soon' : 'demo'}
+          {p.name.toLowerCase().replace(/\s+/g, '-')} · {p.comingSoon ? 'soon' : 'live'}
         </span>
       </div>
       {p.preview ? (
@@ -34,6 +45,32 @@ function BrowserWindow({ p }: { p: Project }) {
             <div className="mt-6 h-16 animate-pulse rounded-xl bg-cream/5" />
           </div>
           <p className="absolute font-serif text-3xl italic text-cream/90">Coming soon</p>
+        </div>
+      )}
+      {hasActions && (
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-[41px] flex flex-wrap items-center justify-center gap-3 bg-ink/70 p-4 opacity-0 backdrop-blur-sm transition-opacity duration-300 focus-within:pointer-events-auto focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:items-end [@media(hover:none)]:bg-gradient-to-t [@media(hover:none)]:from-ink/90 [@media(hover:none)]:to-transparent [@media(hover:none)]:opacity-100 [@media(hover:none)]:backdrop-blur-none"
+        >
+          {p.live && (
+            <a
+              href={p.live}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white shadow-[0_0_30px_rgba(47,107,255,0.55)] transition hover:scale-105 sm:px-6 sm:text-base"
+            >
+              <IconGlobe /> Website
+            </a>
+          )}
+          {code && (
+            <a
+              href={code}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-accent bg-ink px-5 py-3 text-sm font-semibold text-cream shadow-[0_0_30px_rgba(47,107,255,0.35)] transition hover:scale-105 sm:px-6 sm:text-base"
+            >
+              <IconGitHub /> GitHub Code
+            </a>
+          )}
         </div>
       )}
     </div>
@@ -92,15 +129,6 @@ function Card({
             <button type="button" className="btn-primary" onClick={(e) => onOpen(e.currentTarget)} aria-haspopup="dialog">
               Case study
             </button>
-            {p.github && p.github !== 'private' ? (
-              <a className="btn-ghost" href={p.github} target="_blank" rel="noreferrer noopener">
-                <IconGitHub /> GitHub
-              </a>
-            ) : (
-              <button type="button" className="btn-ghost" disabled>
-                {p.github === 'private' ? 'Code private' : 'Code soon'}
-              </button>
-            )}
           </div>
         </div>
         <div className="relative order-1 self-center lg:order-2">
