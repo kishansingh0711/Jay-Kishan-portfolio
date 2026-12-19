@@ -247,7 +247,6 @@ export const projects: Project[] = [
       'This very website. A responsive developer portfolio with a 3D dotted portrait, a live LeetCode activity heatmap, a keyword chatbot and an ATS-friendly CV that updates itself whenever the content changes.',
     tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Three.js', 'Vercel'],
     github: 'https://github.com/kishansingh0711/jay-kishan-portfolio', // set to 'private' if the repo is private
-    live: 'https://jaykishan27.vercel.app',
     preview: '/og.jpg',
     comingSoon: false,
     caseStudy: {
