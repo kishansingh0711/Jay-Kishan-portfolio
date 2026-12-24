@@ -33,7 +33,7 @@ export default function Skills() {
   return (
     <section id="skills" className="overflow-x-hidden py-24 lg:py-32">
       <div className="container-x">
-        <SectionLabel left="06 / SKILLS" right="LANGUAGES · ML · DATA · WEB · TOOLS" />
+        <SectionLabel left="06 / SKILLS" right="LANGUAGES · ML · DATA · WEB · CLOUD · TOOLS" />
         <div className="mt-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <Reveal>
             <h2 className="font-display text-[clamp(3.5rem,9vw,8rem)] uppercase leading-[0.92]">
@@ -43,7 +43,7 @@ export default function Skills() {
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="max-w-sm">
-            <p className="text-muted">Six areas, one toolkit. Open a row to see the tools inside.</p>
+            <p className="text-muted">Seven areas, one toolkit. Open a row to see the tools inside.</p>
           </Reveal>
         </div>
 

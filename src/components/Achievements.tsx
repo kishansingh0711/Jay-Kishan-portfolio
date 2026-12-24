@@ -122,9 +122,13 @@ function Gallery({ item, onClose }: { item: Achievement; onClose: () => void }) 
           </div>
         )}
 
+        {item.credentialId && (
+          <p className="break-all font-mono text-[11px] text-muted">Credential ID: {item.credentialId}</p>
+        )}
+
         {item.link && (
           <a href={item.link} target="_blank" rel="noreferrer noopener" className="btn-ghost self-start">
-            View on web <IconArrowUpRight />
+            {item.credentialId ? 'Show credential' : 'View on web'} <IconArrowUpRight />
           </a>
         )}
       </motion.div>
@@ -159,9 +163,9 @@ export default function Achievements() {
         </Reveal>
       </div>
 
-      <div className="mt-12 grid gap-4 lg:grid-cols-3 lg:grid-rows-1">
+      <div className="mt-12 grid gap-4 lg:grid-cols-3">
         {achievements.map((a, i) => (
-          <Reveal key={a.id} delay={i * 0.1} className={i === 0 ? 'lg:col-span-2' : ''}>
+          <Reveal key={a.id} delay={i * 0.1} className="h-full">
             <button
               type="button"
               onClick={(e) => {
@@ -169,22 +173,23 @@ export default function Achievements() {
                 setOpen(a)
               }}
               aria-haspopup="dialog"
-              className="group relative flex min-h-[22rem] w-full flex-col justify-end overflow-hidden rounded-3xl border border-cream/10 bg-ink-2 p-6 text-left transition duration-500 hover:border-accent/60 sm:p-8 lg:min-h-[26rem]"
+              className="group relative flex h-full min-h-[22rem] w-full flex-col justify-end overflow-hidden rounded-3xl border border-cream/10 bg-ink-2 p-6 text-left transition duration-500 hover:border-accent/60 sm:p-8 lg:min-h-[26rem]"
             >
               {a.photos[0] ? (
-                <img
-                  src={a.photos[0].src}
-                  alt={a.photos[0].caption}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                />
+                <div className="mb-6 flex flex-1 items-center">
+                  <img
+                    src={a.photos[0].src}
+                    alt={a.photos[0].caption}
+                    loading="lazy"
+                    className="h-auto w-full rounded-xl"
+                  />
+                </div>
               ) : (
                 <div
                   aria-hidden
                   className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(47,107,255,0.35),transparent_55%)] transition duration-700 group-hover:scale-110"
                 />
               )}
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
               <div className="relative">
                 <span className="rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em]">
                   {a.badge}
@@ -195,7 +200,7 @@ export default function Achievements() {
                   <IconPin className="text-accent" /> {a.venue}
                 </p>
                 <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-cream">
-                  {a.photos.length ? `${a.photos.length} PHOTOS →` : 'VIEW DETAILS →'}
+                  VIEW DETAILS →
                 </p>
               </div>
             </button>

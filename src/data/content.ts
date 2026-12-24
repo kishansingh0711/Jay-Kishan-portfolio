@@ -30,6 +30,7 @@ export interface Achievement {
   venue: string
   line: string
   link?: string
+  credentialId?: string
   photos: Photo[] // TODO: add your certificate / photos in public/images and list them here
 }
 export interface CaseStudy {
@@ -203,6 +204,17 @@ export const achievementsIntro = {
 }
 export const achievements: Achievement[] = [
   {
+    id: 'az900',
+    title: 'Azure Fundamentals',
+    badge: 'CERTIFICATE',
+    date: 'Dec 2026',
+    venue: 'Microsoft',
+    line: 'Microsoft Certified: Azure Fundamentals (AZ-900).',
+    link: 'https://lnkd.in/p/gCUBVjGN',
+    credentialId: 'bd908c83-21ab-4ea4-8b40-ea30f5832702',
+    photos: [{ src: '/images/az-900.webp', caption: 'Microsoft Certified: Azure Fundamentals' }],
+  },
+  {
     id: 'bytexl',
     title: 'byteXL Rank 618',
     badge: 'RANK 618',
@@ -220,7 +232,7 @@ export const achievements: Achievement[] = [
     venue: 'Mathura, Uttar Pradesh',
     line: 'Participation certificate for the Code Vortex LinkedIn workshop, shared on LinkedIn.',
     link: 'https://lnkd.in/p/gdQpgJGK',
-    photos: [], // TODO: add your certificate image here
+    photos: [{ src: '/images/codevortex-linkedin.webp', caption: 'Code Vortex LinkedIn Workshop certificate' }],
   },
 ]
 
@@ -266,7 +278,7 @@ export const projects: Project[] = [
     badge: 'COMING SOON',
     description:
       'A beginner-friendly AI / ML project built with Python. The idea, dataset and results will be documented here once it ships.',
-    tech: ['Python', 'Machine Learning', 'NumPy', 'Pandas'],
+    tech: ['Python', 'Machine Learning'],
     github: null,
     preview: null,
     comingSoon: true,
@@ -316,6 +328,7 @@ export const experience: Experience[] = [
 ]
 
 export const certifications = [
+  'Microsoft Certified: Azure Fundamentals (AZ-900)',
   'Code Vortex LinkedIn Workshop: Participation Certificate',
   'byteXL Verified Skill: Python',
   'byteXL Verified Skill: Web Development',
@@ -330,7 +343,7 @@ export const skillGroups: SkillGroup[] = [
   {
     name: 'AI / ML',
     desc: "Currently learning the fundamentals and building towards real ML projects.",
-    tools: ['Python', 'Machine Learning', 'NumPy', 'Pandas'],
+    tools: ['Python', 'Machine Learning'],
   },
   {
     name: 'Data',
@@ -341,6 +354,11 @@ export const skillGroups: SkillGroup[] = [
     name: 'Web / Backend',
     desc: 'Interfaces people enjoy, and APIs that quietly do the work.',
     tools: ['HTML', 'CSS', 'React', 'Tailwind CSS', 'Node.js', 'REST API'],
+  },
+  {
+    name: 'Cloud',
+    desc: 'Cloud computing fundamentals, certified in Microsoft Azure (AZ-900).',
+    tools: ['Cloud Computing', 'Microsoft Azure'],
   },
   {
     name: 'Tools',
