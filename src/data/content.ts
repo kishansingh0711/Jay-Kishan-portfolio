@@ -30,7 +30,6 @@ export interface Achievement {
   venue: string
   line: string
   link?: string
-  credentialId?: string
   photos: Photo[] // TODO: add your certificate / photos in public/images and list them here
 }
 export interface CaseStudy {
@@ -204,17 +203,6 @@ export const achievementsIntro = {
 }
 export const achievements: Achievement[] = [
   {
-    id: 'az900',
-    title: 'Azure Fundamentals',
-    badge: 'CERTIFICATE',
-    date: 'Dec 2026',
-    venue: 'Microsoft',
-    line: 'Microsoft Certified: Azure Fundamentals (AZ-900).',
-    link: 'https://lnkd.in/p/gCUBVjGN',
-    credentialId: 'bd908c83-21ab-4ea4-8b40-ea30f5832702',
-    photos: [{ src: '/images/az-900.webp', caption: 'Microsoft Certified: Azure Fundamentals' }],
-  },
-  {
     id: 'bytexl',
     title: 'byteXL Rank 618',
     badge: 'RANK 618',
@@ -232,7 +220,7 @@ export const achievements: Achievement[] = [
     venue: 'Mathura, Uttar Pradesh',
     line: 'Participation certificate for the Code Vortex LinkedIn workshop, shared on LinkedIn.',
     link: 'https://lnkd.in/p/gdQpgJGK',
-    photos: [{ src: '/images/codevortex-linkedin.webp', caption: 'Code Vortex LinkedIn Workshop certificate' }],
+    photos: [], // TODO: add your certificate image here
   },
 ]
 
@@ -240,8 +228,8 @@ export const achievements: Achievement[] = [
 /* PROJECTS                                                            */
 /* ------------------------------------------------------------------ */
 export const projectsIntro = {
-  line: 'Web and AI projects built while learning. This portfolio is Project 01, and more case studies are on the way.',
-  counter: '1 LIVE PROJECT · 1 COMING SOON',
+  line: 'Web and AI projects built while learning. CREWSPACE and this portfolio are live, and more case studies are on the way.',
+  counter: '2 LIVE PROJECTS · 1 COMING SOON',
 }
 const soon: CaseStudy = {
   problem: 'Coming soon. The full problem statement will be added here.',
@@ -252,6 +240,28 @@ const soon: CaseStudy = {
 export const projects: Project[] = [
   {
     id: 'p1',
+    name: 'CREWSPACE',
+    subtitle: 'One space. Infinite possibilities.',
+    badge: 'LIVE',
+    description:
+      'An all-in-one workspace web app for students and teams: tasks and approvals, projects, calendar, meetings and team chat, a study library for notes and previous year questions, an AI assistant, focus tracking and goals, with role-based Admin and CR panels and OTP-verified logins.',
+    tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Render'],
+    github: 'https://github.com/kishansingh0711/Crewspace',
+    live: 'https://getcrewspace.onrender.com',
+    preview: '/images/crewspace.png', // put crewspace.png inside public/images
+    comingSoon: false,
+    caseStudy: {
+      problem:
+        'Students and teams keep tasks, notes, previous year questions and meetings scattered across different apps and chats, so finding the right thing at the right time is hard.',
+      built:
+        'A full-stack web app that brings tasks, projects, calendar, meetings, team chat, files and notes into one dashboard, plus a study library with course, branch and semester filters where uploads are verified by a class representative (CR). It has separate Admin and CR panels and emailed OTP verification on every login. Built with Next.js, Prisma and PostgreSQL and deployed on Render.',
+      role: 'Planned the features and user roles, built the full stack, designed the interface and deployed it.',
+      results:
+        'Live at getcrewspace.onrender.com. Next steps: more student-focused features and a security review before wider use.',
+    },
+  },
+  {
+    id: 'p2',
     name: 'Developer Portfolio',
     subtitle: 'Interactive portfolio + auto-updating CV',
     badge: 'LIVE',
@@ -272,13 +282,13 @@ export const projects: Project[] = [
     },
   },
   {
-    id: 'p2',
+    id: 'p3',
     name: 'AI / ML Project',
     subtitle: 'Next case study',
     badge: 'COMING SOON',
     description:
       'A beginner-friendly AI / ML project built with Python. The idea, dataset and results will be documented here once it ships.',
-    tech: ['Python', 'Machine Learning'],
+    tech: ['Python', 'Machine Learning', 'NumPy', 'Pandas'],
     github: null,
     preview: null,
     comingSoon: true,
@@ -328,7 +338,6 @@ export const experience: Experience[] = [
 ]
 
 export const certifications = [
-  'Microsoft Certified: Azure Fundamentals (AZ-900)',
   'Code Vortex LinkedIn Workshop: Participation Certificate',
   'byteXL Verified Skill: Python',
   'byteXL Verified Skill: Web Development',
@@ -343,7 +352,7 @@ export const skillGroups: SkillGroup[] = [
   {
     name: 'AI / ML',
     desc: "Currently learning the fundamentals and building towards real ML projects.",
-    tools: ['Python', 'Machine Learning'],
+    tools: ['Python', 'Machine Learning', 'NumPy', 'Pandas'],
   },
   {
     name: 'Data',
@@ -354,11 +363,6 @@ export const skillGroups: SkillGroup[] = [
     name: 'Web / Backend',
     desc: 'Interfaces people enjoy, and APIs that quietly do the work.',
     tools: ['HTML', 'CSS', 'React', 'Tailwind CSS', 'Node.js', 'REST API'],
-  },
-  {
-    name: 'Cloud',
-    desc: 'Cloud computing fundamentals, certified in Microsoft Azure (AZ-900).',
-    tools: ['Cloud Computing', 'Microsoft Azure'],
   },
   {
     name: 'Tools',

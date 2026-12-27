@@ -44,7 +44,7 @@ function BrowserWindow({ p }: { p: Project }) {
             <div className="h-3 w-5/6 animate-pulse rounded-full bg-cream/10" />
             <div className="mt-6 h-16 animate-pulse rounded-xl bg-cream/5" />
           </div>
-          <p className="absolute font-serif text-3xl italic text-cream/90">Coming soon</p>
+          <p className="absolute font-serif text-3xl italic text-cream/90">{p.comingSoon ? 'Coming soon' : p.name}</p>
         </div>
       )}
       {hasActions && (
